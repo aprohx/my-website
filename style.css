@@ -179,3 +179,51 @@ a:focus-visible {
     z-index: 10;
   }
 }
+
+/* =========================================
+   TOUCH SCREENS (phones + tablets)
+   No hover on touch, so the tilt happens on tap instead
+   ========================================= */
+@media (hover: none) {
+  .item:hover { transform: none; }
+  .item:active {
+    transform: scale(1.04) rotate(-2deg);
+    z-index: 10;
+  }
+}
+
+/* =========================================
+   TABLETS held upright (iPad etc.)
+   ========================================= */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .stage {
+    width: 100vw;
+    aspect-ratio: 4 / 5;
+  }
+  .laura    { left: 4%;  top: 6%;  width: 58%; }
+  .bag      { left: 52%; top: 12%; width: 44%; }
+  .magazine { left: 10%; top: 48%; width: 38%; }
+  .wallet   { left: 56%; top: 64%; width: 26%; }
+}
+
+/* =========================================
+   PHONES
+   ========================================= */
+@media (max-width: 600px) {
+  body { font-size: 15px; }   /* 12px is too small to read on a phone */
+
+  .stage {
+    width: 100vw;
+    aspect-ratio: 9 / 16;     /* tall, shaped like a phone screen */
+  }
+  .laura    { left: 3%;  top: 3%;  width: 75%; }
+  .bag      { left: 47%; top: 28%; width: 50%; }
+  .magazine { left: 4%;  top: 46%; width: 48%; }
+  .wallet   { left: 58%; top: 66%; width: 34%; }
+
+  .content {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+  .page { padding: 16px; }
+}
