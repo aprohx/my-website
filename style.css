@@ -21,10 +21,11 @@ body {
 .item img { width: 100%; height: auto; display: block; }
 .item:hover, .item:focus-visible { transform: scale(1.06) rotate(-2deg); }
 
-images_laura.png    { left: 13%; top: 8%;  width: 47%; }
-images_jellyfirkin.png   { left: 46%; top: 12%;  width: 32%; }
-images_wallet.png { left: 46%; top: 72%; width: 15%; }
-images_magazine.png   { left: 60%; top: 69%; width: 17%; }
+.me    { left: 10%; top: 18%;  width: 40%; }
+.bag   { left: 46%; top: 16%;  width: 32%; }
+.phone { left: 46%; top: 72%; width: 15%; }
+.mag   { left: 57%; top: 62%; width: 20%; }
+
 
 
 .content {
