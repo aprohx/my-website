@@ -3,6 +3,11 @@
 /* =========================================
    BASE (applies to every page)
    ========================================= */
+/* No image can ever be wider than the space it's in */
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 * { box-sizing: border-box; }
 
@@ -227,3 +232,24 @@ a:focus-visible {
   }
   .page { padding: 16px; }
 }
+/* =========================================
+   TABLETS: keep subpage images a comfortable size
+   ========================================= */
+@media (max-width: 1024px) {
+  .content img,
+  .work-media img {
+    width: auto;
+    max-width: 100%;
+    max-height: 70vh;   /* never taller than 70% of the screen */
+  }
+
+  .page {
+    grid-template-columns: 260px 1fr;   /* narrower list column on projects */
+  }
+
+  #wrapper {
+    width: 100%;
+    padding: 0 16px;
+  }
+}
+
