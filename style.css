@@ -67,10 +67,10 @@ a:focus-visible {
 }
 
 /* where each piece sits (percent of the stage) */
-.laura    { left: 10%; top: 18%; width: 40%; }
-.bag      { left: 46%; top: 16%; width: 32%; }
-.wallet   { left: 46%; top: 72%; width: 15%; }
-.magazine { left: 57%; top: 62%; width: 20%; }
+.laura    { left: 20%; top: 18%; width: 40%; }
+.bag      { left: 56%; top: 16%; width: 32%; }
+.wallet   { left: 56%; top: 72%; width: 15%; }
+.magazine { left: 67%; top: 62%; width: 20%; }
 
 
 /* =========================================
