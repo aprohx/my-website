@@ -71,12 +71,20 @@ a:focus-visible {
   z-index: 10; /* hovered piece comes to the front */
 }
 
-/* where each piece sits (percent of the stage) */
-.laura    { left: 20%; top: 18%; width: 40%; }
-.bag      { left: 56%; top: 16%; width: 32%; }
-.wallet   { left: 56%; top: 72%; width: 15%; }
-.magazine { left: 67%; top: 62%; width: 20%; }
-.wall     { left: 82%; top: 38%; width: 9%; }
+/* where each piece sits
+   left + width = percent of the stage's width
+   top          = percent of the stage's height
+   (images are cropped tight to each object, so these numbers are the real edges) */
+.laura    { left: 16.5%; top: 24%;  width: 30%; }
+.bag      { left: 50.5%; top: 14%;  width: 18%; }
+.magazine { left: 72%;   top: 36%;  width: 12%; }
+.wallet   { left: 51.5%; top: 64%;  width: 12%; }
+.wall     { left: 67.5%; top: 62%;  width: 1.4%; }
+
+/* the pen lies at an angle, and gets a bigger invisible area so it's easy to click */
+.wall img { transform: rotate(-28deg); }
+.wall::after { content: ""; position: absolute; inset: -10px -24px; }
+
 
 
 /* =========================================
@@ -256,4 +264,17 @@ body.viewing { overflow: hidden; }
   .stage {
     width: 100vw;
   }
+}
+
+
+/* =========================================
+   PHONES: a taller arrangement of the same objects
+   ========================================= */
+@media (max-width: 600px) {
+  .stage { width: 100vw; aspect-ratio: 9 / 16; }
+  .laura    { left: 8%;  top: 7%;  width: 68%; }
+  .bag      { left: 52%; top: 44%; width: 40%; }
+  .magazine { left: 10%; top: 49%; width: 27%; }
+  .wallet   { left: 20%; top: 77%; width: 28%; }
+  .wall     { left: 66%; top: 75%; width: 3.2%; }
 }
