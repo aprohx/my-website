@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laura – Music</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ---------- page-only styles (prefixed with m- so they never clash with style.css) ---------- */
+
+    .m-intro { max-width: 30em; line-height: 1.6; margin: 0 0 40px; }
+
+    /* the form */
+    .m-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 48px;
+      margin-bottom: 72px;
+    }
+    .m-form label { display: block; color: #9a9a9a; margin: 0 0 6px; }
+    .m-form input,
+    .m-form textarea {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #d9d9d9;
+      padding: 6px 0;
+      margin-bottom: 22px;
+      outline: none;
+      resize: none;
+      border-radius: 0;
+    }
+    .m-form input:focus,
+    .m-form textarea:focus { border-bottom-color: #1a1a1a; }
+    .m-form textarea { min-height: 92px; line-height: 1.5; }
+    .m-form ::placeholder { color: #c4c4c4; opacity: 1; }
+
+    .m-send {
+      all: unset;
+      cursor: pointer;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 2px;
+    }
+    .m-send:disabled { opacity: .35; cursor: default; }
+    .m-status { margin-left: 14px; color: #9a9a9a; }
+
+    /* the list */
+    .m-list { list-style: none; margin: 0; padding: 0; }
+    .m-row {
+      display: grid;
+      grid-template-columns: 44px 1.1fr 1.4fr 160px;
+      gap: 16px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid #ececec;
+    }
+    .m-row:first-child { border-top: 1px solid #ececec; }
+    .m-song { display: block; }
+    .m-artist { display: block; color: #9a9a9a; }
+    .m-note { font-family: Georgia, serif; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+    .m-by { text-align: right; color: #9a9a9a; }
+    .m-empty { color: #9a9a9a; padding: 14px 0; }
+
+    @media (max-width: 760px) {
+      .m-form { grid-template-columns: 1fr; }
+      .m-row { grid-template-columns: 32px 1fr; row-gap: 6px; }
+      .m-note, .m-by { grid-column: 2; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div class="sub">
+
+  <header class="topbar">
+    <a href="index.html">← back</a>
+    <h1>music</h1>
+  </header>
+
+  <p class="m-intro">Recommend me a song. Anything you’ve had on repeat, something that reminds you of me, or something you think I’d never find on my own.</p>
+
+  <!-- ===================== the form ===================== -->
+  <form class="m-form" id="form" autocomplete="off">
+    <div>
+      <label for="song">song</label>
+      <input id="song" maxlength="100" required>
+
+      <label for="artist">artist</label>
+      <input id="artist" maxlength="100" required>
+
+      <label for="link">link (spotify, apple music, youtube… optional)</label>
+      <input id="link" maxlength="300" type="url" placeholder="https://">
+    </div>
+    <div>
+      <label for="note">why this one? (optional)</label>
+      <textarea id="note" maxlength="280"></textarea>
+
+      <label for="name">your name</label>
+      <input id="name" maxlength="40" placeholder="anonymous">
+
+      <button class="m-send" id="send" type="submit">add to the list</button>
+      <span class="m-status" id="status"></span>
+    </div>
+  </form>
+
+  <!-- ===================== the list ===================== -->
+  <div class="section-head">
+    <span>the list</span>
+    <span class="mute" id="count"></span>
+  </div>
+  <ol class="m-list" id="list"></ol>
+
+</div>
+
+<script>
+/* =====================================================================
+   SETTINGS
+   Same database as the wall page. Leave it empty to test on your own
+   computer only (nothing is shared).
+   ===================================================================== */
+const DATABASE_URL = "https://aprohx-wall-default-rtdb.firebaseio.com";
+
+/* how many songs to show (newest first) */
+const SHOW = 300;
+
+
+/* ---------------------------------------------------------------------
+   Everything below runs the page. You shouldn't need to edit it.
+   --------------------------------------------------------------------- */
+
+const LOCAL = !DATABASE_URL;
+const API = DATABASE_URL.replace(/\/$/, "") + "/music";
+
+async function loadSongs() {
+  if (LOCAL) {
+    try { return JSON.parse(localStorage.getItem("music-recs") || "[]"); } catch { return []; }
+  }
+  const res = await fetch(API + '.json?orderBy="t"&limitToLast=' + SHOW);
+  if (!res.ok) throw new Error("load failed");
+  const data = (await res.json()) || {};
+  return Object.entries(data).map(([id, s]) => ({ id, ...s }));
+}
+
+async function saveSong(song) {
+  if (LOCAL) {
+    const all = await loadSongs();
+    all.push({ ...song, id: "local-" + Date.now(), t: Date.now() });
+    try { localStorage.setItem("music-recs", JSON.stringify(all.slice(-SHOW))); } catch {}
+    return;
+  }
+  const res = await fetch(API + ".json", {
+    method: "POST",
+    body: JSON.stringify({ ...song, t: { ".sv": "timestamp" } }),
+  });
+  if (!res.ok) throw new Error("save failed");
+}
+
+function fmtDate(t) {
+  const d = new Date(t);
+  return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear();
+}
+
+// only real web links are allowed to become clickable
+function safeLink(u) {
+  try {
+    const url = new URL(u);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch { return ""; }
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;     // textContent = shown as plain text, never as code
+  return e;
+}
+
+const list = document.getElementById("list");
+
+function row(s, n) {
+  const li = el("li", "m-row");
+  li.appendChild(el("span", "mute", String(n).padStart(2, "0")));
+
+  const what = el("span");
+  const href = safeLink(s.link || "");
+  let title;
+  if (href) {
+    title = el("a", "m-song", (s.song || "") + " ↗");
+    title.href = href;
+    title.target = "_blank";
+    title.rel = "noopener noreferrer";
+  } else {
+    title = el("span", "m-song", s.song || "");
+  }
+  what.append(title, el("span", "m-artist", s.artist || ""));
+  li.appendChild(what);
+
+  li.appendChild(el("span", "m-note", s.note || ""));
+  li.appendChild(el("span", "m-by", (s.name || "anonymous") + (s.t ? "   " + fmtDate(s.t) : "")));
+  return li;
+}
+
+async function render() {
+  try {
+    const songs = (await loadSongs()).sort((a, b) => (b.t || 0) - (a.t || 0));
+    list.innerHTML = "";
+    if (!songs.length) list.appendChild(el("li", "m-empty", "nothing yet. be the first."));
+    songs.forEach((s, i) => list.appendChild(row(s, songs.length - i)));
+    document.getElementById("count").textContent =
+      songs.length + (songs.length === 1 ? " song" : " songs") + (LOCAL ? " (preview, only on this computer)" : "");
+  } catch (err) {
+    list.innerHTML = "";
+    list.appendChild(el("li", "m-empty", "the list couldn’t load right now."));
+  }
+}
+
+/* ------------------------------ sending ------------------------------ */
+const form = document.getElementById("form");
+const send = document.getElementById("send");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = (id) => document.getElementById(id).value.trim();
+  const song = v("song"), artist = v("artist"), link = v("link");
+
+  if (!song || !artist) { status.textContent = "a song and an artist, please"; return; }
+  if (link && !safeLink(link)) { status.textContent = "that link doesn’t look right"; return; }
+
+  const rec = {
+    song: song.slice(0, 100),
+    artist: artist.slice(0, 100),
+    note: v("note").slice(0, 280),
+    name: v("name").slice(0, 40),
+  };
+  if (link) rec.link = safeLink(link).slice(0, 300);
+
+  send.disabled = true;
+  status.textContent = "adding…";
+  try {
+    await saveSong(rec);
+    form.reset();
+    status.textContent = "added. thank you.";
+    await render();
+  } catch (err) {
+    status.textContent = "didn’t go through, try again?";
+  } finally {
+    send.disabled = false;
+  }
+});
+
+render();
+if (!LOCAL) setInterval(render, 30000);   // check for new songs every 30 seconds
+</script>
+</body>
+</html>
