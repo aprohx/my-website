@@ -77,9 +77,10 @@ a:focus-visible {
    (images are cropped tight to each object, so these numbers are the real edges) */
 .laura    { left: 16.5%; top: 24%;  width: 30%; }
 .bag      { left: 50.5%; top: 14%;  width: 18%; }
-.magazine { left: 72%;   top: 36%;  width: 12%; }
+.magazine { left: 72%;   top: 42%;  width: 12%; }
 .wallet   { left: 51.5%; top: 64%;  width: 12%; }
 .wall     { left: 67.5%; top: 62%;  width: 1.4%; }
+.record   { left: 74%;   top: 12%;  width: 10.5%; }
 
 /* the pen lies at an angle, and gets a bigger invisible area so it's easy to click */
 .wall img { transform: rotate(-28deg); }
@@ -277,4 +278,5 @@ body.viewing { overflow: hidden; }
   .magazine { left: 16%; top: 47%; width: 21%; }
   .wallet   { left: 22%; top: 74%; width: 22%; }
   .wall     { left: 64%; top: 72%; width: 2.6%; }
+  .record   { left: 71%; top: 21%; width: 20%; }
 }
