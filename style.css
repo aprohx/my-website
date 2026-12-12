@@ -78,9 +78,9 @@ a:focus-visible {
 .laura    { left: 16.5%; top: 24%;  width: 30%; }
 .bag      { left: 50.5%; top: 14%;  width: 18%; }
 .magazine { left: 72%;   top: 42%;  width: 12%; }
-.wallet   { left: 51.5%; top: 64%;  width: 12%; }
 .wall     { left: 67.5%; top: 62%;  width: 1.4%; }
-.record   { left: 74%;   top: 12%;  width: 10.5%; }
+.record   { left: 75%;   top: 9%;   width: 12.5%; }
+.wallet   { left: 50.5%; top: 64%;  width: 10.5%; }
 
 /* the pen lies at an angle, and gets a bigger invisible area so it's easy to click */
 .wall img { transform: rotate(-28deg); }
