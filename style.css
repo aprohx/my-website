@@ -75,7 +75,7 @@ a:focus-visible {
    left + width = percent of the stage's width
    top          = percent of the stage's height
    (images are cropped tight to each object, so these numbers are the real edges) */
-.laura    { left: 16.5%; top: 24%;  width: 30%; }
+.laura    { left: 16.5%; top: 24%;  width: 70%; }
 .bag      { left: 50.5%; top: 14%;  width: 18%; }
 .magazine { left: 72%;   top: 42%;  width: 12%; }
 .wall     { left: 67.5%; top: 62%;  width: 1.4%; }
