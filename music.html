@@ -8,8 +8,11 @@
 
   <style>
     /* ---------- page-only styles (prefixed with m- so they never clash with style.css) ---------- */
-
+  
     .m-intro { max-width: 30em; line-height: 1.6; margin: 0 0 40px; }
+    .m-date { margin-left: 10px; }
+    .m-song, .m-artist, .m-note { unicode-bidi: plaintext; }
+    
 
     /* the form */
     .m-form {
@@ -198,7 +201,10 @@ function row(s, n) {
   li.appendChild(what);
 
   li.appendChild(el("span", "m-note", s.note || ""));
-  li.appendChild(el("span", "m-by", (s.name || "anonymous") + (s.t ? "   " + fmtDate(s.t) : "")));
+  const by = el("span", "m-by");
+  by.appendChild(el("bdi", "", s.name || "anonymous"));      // <bdi> keeps a name in any script in one piece
+  if (s.t) by.appendChild(el("span", "m-date", fmtDate(s.t)));
+  li.appendChild(by);
   return li;
 }
 
