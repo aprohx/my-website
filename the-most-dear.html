@@ -962,7 +962,7 @@ stage.addEventListener('click',e=>{
   if(b=t('[data-lost]'))return keepL(b.dataset.lost);
   if(b=t('[data-pen]')){pen.c=b.dataset.pen;return tools()}
   if(b=t('[data-wid]')){pen.w=b.dataset.wid;return tools()}
-  if(b=t('[data-del]')){const k=b.dataset.del;if(sub.del!==k){sub.del=k;sub.sure=null;return draw()}sub.del=null;try{LS0.removeItem('tmd2-'+k)}catch(e){}delete mem[k];sub.msg='Deleted.';return draw()}
+  if(b=t('[data-del]')){const k=b.dataset.del;if(sub.del!==k){sub.del=k;sub.sure=null;return draw()}sub.del=null;try{LS0.removeItem('tmd2-'+k)}catch(e){}delete mem['tmd2-'+k];sub.msg='Deleted.';return draw()}
   if(b=t('[data-save]')){sub.del=null;const k=b.dataset.save;if(read(k)&&sub.sure!==k){sub.sure=k;return draw()}sub.sure=null;sub.msg=LS.set('tmd2-'+k,snap())?'Saved.':'This browser won’t keep saves. It’ll last until you close the page.';return draw()}
   if(b=t('[data-load]')){const s=read(b.dataset.load);return s&&load(s)}
   if(b=t('[data-who]')){sub.who=b.dataset.who;return draw()}
