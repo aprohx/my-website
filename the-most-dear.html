@@ -990,7 +990,7 @@ function story(){
   if(s.pick)return put(el,vPick(s));
   if(s.how!=null)return put(el,howV(s.how,link('Go on','page')));
   const last=s.i>=s.pages.length-1,ask=last&&s.ch?.length&&!s.said;
-  const go=!last?'<button class="lk" data-a="page">Go on</button>':ask?s.ch.map((c,n)=>`<button class="lk" data-ch="${n}">${esc(c.t)}${c.n?`<small>${esc(c.n)}</small>`:''}</button>`).join(''):s.end==='sew'?link('Put it away','sew'):s.end==='wk'?(S.flipped||!BG()||!S.done.fool||S.hold===1||S.rv?'':link('Turn '+BG().t.replace(/^The/,'the')+' over','flip'))+link('Go on to week '+num(S.week+1),'nextw')+link('Go to the title','title'):s.end==='fin'?link('Start again',S.ending==='home'?'again':'egg1')+link('Go to the title',S.ending==='home'?'title':'egg2'):link('Go on','page')+(last&&s.big&&!s.end&&!s.rv0?link(ART[bid(s.big)]?'Draw it again':'Draw this card yourself','drawsc'):'');
+  const go=!last?'<button class="lk" data-a="page">Go on</button>':ask?s.ch.map((c,n)=>`<button class="lk" data-ch="${n}">${esc(c.t)}${c.n?`<small>${esc(c.n)}</small>`:''}</button>`).join(''):s.end==='sew'?link('Put it away','sew'):s.end==='wk'?(S.flipped||!BG()||!S.done.fool||S.hold===1||S.rv?'':link('Turn '+BG().t.replace(/^The/,'the')+' over','flip'))+link('Go on to week '+num(S.week+1),'nextw')+link('Go to the title','title'):s.end==='fin'?(S.egged?link('Start again','again')+link('Go to the title','title'):link('Go on','egg')):link('Go on','page')+(last&&s.big&&!s.end&&!s.rv0?link(ART[bid(s.big)]?'Draw it again':'Draw this card yourself','drawsc'):'');
   const h=`<div class="full sc" data-a="${ask||s.end&&last?'':'page'}">${s.obj?`<img class="spot tr tr-${s.obj}" src="${U(`m/t-${s.obj}.webp`)}" alt="" draggable="false">`:s.face?`<div class="fc">${big(s.face,s.rev,s.nm||s.big||(s.h?.startsWith('The Fool')?'The Fool':0))}</div>`:s.end?'':spot(s.at,s.bg)}<div class="b">${av(s.av||(s.face==='JUDE'?(s.h==='The Fool'?'Jude':''):s.face))}<h2>${esc(s.h)}</h2><div class="pg" id="pg${s.i}${s.said?'s':''}">${esc(s.pages[s.i]).replace(/\n/g,'<br><br>')}</div>${last&&s.fx?.length&&!ask?`<div class="fx">${s.fx.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}<div class="go">${go}</div></div>${s.end?'':'<button class="skip" data-a="skip">Skip</button>'}</div>`;
   const old=$('.sc',el),same=old&&old._s===s;
   if(same){const t=document.createElement('div');t.innerHTML=h;$('.sc>.b',el).replaceWith($('.sc>.b',t));old.dataset.a=t.firstChild.dataset.a;el._h=h}else{put(el,h);const n=$('.sc',el);if(n)n._s=s}}
@@ -1130,7 +1130,7 @@ function draw(){{const w=true;stage.classList.toggle('lite',w);document.body.sty
 const load=s=>{s.omen=s.omen||null;if(s.order&&!s.order.includes('WELL'))s.order=order();s.wrong=s.wrong||{};s.run=s.run||(s.at||1).toString(36);s.q=(s.q||[]).filter(x=>!x.tarot);S=new St(s);S.tip=null;look=null;bank();if(S.sewn==='go')S.sewn=1;sub=null;busy=0;$('#dawn')?.remove();fit();if(S.turn&&!S.q.length)turn();else draw()};
 const next=()=>{S.q.shift();if(!S.q.length&&S.turn)turn();else draw()};
 const info2=id=>D.cards[id].name;
-function egg(k){
+function egg(){
   if($('#egg'))return;
   const e=document.createElement('button'),q=SET.still,P=D.EASTER;let n=-1,ok=0;e.id='egg';
   e.style.cssText='position:absolute;inset:0;z-index:99;background:#fff;border:0;margin:0;padding:0;cursor:default;display:flex;align-items:center;justify-content:center;opacity:0;outline:0;transition:'+(q?'none':'opacity 1.2s');
@@ -1138,7 +1138,7 @@ function egg(k){
   e.append(t);stage.append(e);e.focus();requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.opacity=1));
   const next=()=>{n++;t.innerHTML=esc(P[n]).replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>');t.style.opacity=1;setTimeout(()=>{ok=1;e.style.cursor='pointer'},q?200:700)};
   setTimeout(next,4200);
-  e.onclick=()=>{if(!ok)return;ok=0;e.style.cursor='default';if(n>=P.length-1){e.remove();return ACT[k]()}t.style.opacity=0;setTimeout(next,q?0:1200)}}
+  e.onclick=()=>{if(!ok)return;ok=0;e.style.cursor='default';if(n>=P.length-1){S.egged=1;draw();return e.remove()}t.style.opacity=0;setTimeout(next,q?0:1200)}}
 const ACT={comb(){odd('comb')},bead(){odd('bead')},key(){odd('key')},iron(){odd('iron')},deal1(){deal1()},lrev(){const id=look.id;look=null;S.wrong[id]=1;S.read=T();const fx=forget([]);clue(info2(id)+': '+D.cards[id].rev,fx);SFX.bell();scene({h:info2(id)+', upside down',bg:'night',face:id,rev:1,pages:[D.cards[id].rev],fx});draw()},lclose(){look=null;lookDraw();ui()},lflip(){look.touched=1;look.back=!look.back;SFX.page();lookDraw()},lput(){const c=look.id;look=null;place(S.open,c)},lpick(){pick=look.id;look=null;lookDraw();say('Press a place on the map.');ui()},ltake(){const{id,slot}=look;look=null;take(slot,id)},
  lgift(){const n=look.id.slice(2);look=null;lookDraw();sub={n:'gift',who:n,up:sub?.up};draw()},lask(){const n=look.id.slice(2);look=null;lookDraw();askH(n)},lwith(){withP(look.id.slice(2))},
  dif(){sub={n:'dif'};draw()},pinup(){pinUp()},quick(){quick()},forg(){sub={n:'forg'};SFX.page();draw()},where(){S.whs=1;sub={n:'where'};SFX.page();draw()},lostp(){sub={n:'btn',tab:'lost'};SFX.page();draw()},favs(){sub={n:'fav'};SFX.page();draw()},btn(){wake();sub={n:'btn',up:sub?.n};draw()},wall(){sub={n:'wall'};SFX.page();draw()},
@@ -1151,7 +1151,7 @@ const ACT={comb(){odd('comb')},bead(){odd('bead')},key(){odd('key')},iron(){odd(
  shop(){sub={n:'shop'};SFX.page();draw()},pile(){sub={n:'pile'};SFX.page();draw()}, drawbig(){drawOn(bid(at('f').name))},drawsc(){drawOn(bid(S.q[0].big))},drawlk(){const i=look.id;drawOn(i==='o:Fool'?bid(BG().t):i)},dundo(){strokes.pop();redraw()},dclear(){strokes=[];sub.base=null;redraw()},dback(){sub=null;draw()},
  dkeep(){const c=$('#cv');if(!strokes.length&&!sub.base)delete ART[sub.id];else ART[sub.id]=c.toDataURL('image/png');let ok=1;try{LS0.setItem('tmd2-art',JSON.stringify(ART))}catch(e){ok=0}if(!ok&&!sub.w){sub.w=1;$('.dms').textContent='This browser won’t keep it after you close the page. Press again to use it now.';return}sub=null;SFX.good();document.querySelectorAll('#scene,#panel,#pins,#hand,#look').forEach(e=>e._h=null);draw()},nextw(){SFX.page();nextWeek()},waye(){S.way='e';S.asked=null;SFX.page();draw()},wayh(){S.way='h';S.asked=null;SFX.page();draw()},helpme(){S.asked=S.asked?null:helper();SFX.page();draw()},
  flip(){const b=BG();S.flipped=1;if(b.id==='WELL')S.btnw=1;SFX.bell();S.q.unshift({i:0,h:b.t+', turned over',bg:'room',face:'JUDE',big:b.t,pages:[b.id==='Fool'?D.fool.rev:low(b.rev)].map(pn3),fx:forget([],1)});S.turn=0;draw()},
- egg1(){egg('again')},egg2(){egg('title')},again(){start(S.dif)},begin(){wake();sub={n:'notice'};draw()},cont(){wake();const s=read('auto');s&&load(s)},
+ egg(){egg()},again(){start(S.dif)},begin(){wake();sub={n:'notice'};draw()},cont(){wake();const s=read('auto');s&&load(s)},
  start,
  tofile(){toFile()},fromfile(){fromFile()},title(){auto();S=new St();sub=null;draw()},
  pause(){sub={n:'pause'};draw()},people(){sub={n:'people'};draw()},saves(){wake();sub={n:'saves',up:sub?.n};draw()},settings(){wake();sub={n:'settings',up:sub?.up||(sub?.n==='pause'?'pause':null)};draw()},notice2(){sub={n:'notice',from:'settings',up:sub.up};draw()},
