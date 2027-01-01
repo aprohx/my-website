@@ -750,7 +750,7 @@ function march(win){const P=price(),L=S.lp,la=S.fond.Laura||0,al=n=>!S.lost[n],f
     if(y)return[y==='Jude'?'cross':y===fi?'first':'instead',y]}
   return['dear']}
 function finale(win){scene({h:'The World',bg:'center',face:'JUDE',big:'The World',pages:[...D.WORLD,...(win?[]:[D.BIG.XXI.fail])]});const[e,n]=march(win);S.nm=n||best(men,{Jude:1});
-  S.ending=e;if(e==='soup'&&S.gave>=9){scene({h:D.END.soup.t,bg:'menu',pages:D.END.soup.p});return ending('stranger')}if(e==='gate'){const M=D.MONDAY;scene({h:D.END.gate.t,bg:'menu',pages:D.END.gate.p.map(low)});scene({h:'Monday',bg:'tavern',pages:M.a});if(S.flags.adv)scene({h:'Monday',bg:'market',av:'Father Matthias',pages:M.m,ch:M.ch});return ending('gate',M.z,'Monday')}ending(e,e==='dear'&&S.btnw?D.END.dear.p.map(p=>p.replace('Roscoe buttons your coat.','Roscoe buttons your coat. He gets to the one that isn’t there, and he holds it shut instead.')):null)}
+  S.ending=e;if(e==='soup'&&S.gave>=9){S.ending='stranger';scene({h:D.END.soup.t,bg:'menu',pages:D.END.soup.p});return ending('stranger')}if(e==='gate'){const M=D.MONDAY;scene({h:D.END.gate.t,bg:'menu',pages:D.END.gate.p.map(low)});scene({h:'Monday',bg:'tavern',pages:M.a});if(S.flags.adv)scene({h:'Monday',bg:'market',av:'Father Matthias',pages:M.m,ch:M.ch});return ending('gate',M.z,'Monday')}ending(e,e==='dear'&&S.btnw?D.END.dear.p.map(p=>p.replace('Roscoe buttons your coat.','Roscoe buttons your coat. He gets to the one that isn’t there, and he holds it shut instead.')):null)}
 /* a new week */
 const inv=(n,t)=>S.met.some(m=>m[0]===n)||t;
 function nextWeek(){S.week++;S.day=1;S.q=[];S.turn=0;delete S.done.fool;for(const k in S.done)if(/^j[WCSP]\d/.test(k))delete S.done[k];for(const k in S.seen)if(k[0]!=='p')delete S.seen[k];
